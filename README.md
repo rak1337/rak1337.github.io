@@ -1,13 +1,49 @@
 # rakshak.dev on GitHub Pages
 
-This repository publishes [rakshak.dev](https://rakshak.dev), the home page of Rakshak D S. It holds no source code.
+The published copy of [rakshak.dev](https://rakshak.dev), the home page of Rakshak D S. This repository holds no source
+code.
 
-The site is built privately and served by Cloudflare at `origin.rakshak.dev`. The workflow in
-`.github/workflows/publish.yml` checks that copy's `version.json`. When the build has changed, it downloads every
-file listed in `files.txt`, checks that none are empty and that the version matches, and deploys them to
-GitHub Pages. `last-build.txt` records the build it last published.
+**Live:** [rakshak.dev](https://rakshak.dev)
 
-The workflow only reads public URLs, so the repository has no secrets. It is started after each release, and by a
-schedule as a fallback; to publish straight away, run it from the Actions tab.
+## Quick start
 
-Why the site lives here rather than on Cloudflare: [My site was being served to India from Marseille](https://rakshak.dev/writing/served-from-marseille/).
+To publish the latest build straight away, open
+[Actions → Publish rakshak.dev](https://github.com/rak1337/rak1337.github.io/actions/workflows/publish.yml) and choose
+**Run workflow**.
+
+## Features
+
+- Serves rakshak.dev from GitHub Pages, which reaches India from Chennai instead of Marseille.
+- Holds only the built site, which every visitor downloads anyway: no source, history or branches of the private
+  repository.
+- No secrets: the workflow reads only public URLs.
+
+## Usage
+
+The workflow runs when the private repository finishes a release, on demand from the Actions tab, and on a schedule
+as a fallback. A manual run always republishes.
+
+## How it works
+
+The site is built privately and served by Cloudflare at `origin.rakshak.dev`. `.github/workflows/publish.yml` reads that
+copy's `version.json`. When the build has changed (or the run was started by hand), it downloads every file listed in
+`files.txt`, checks that none is empty and that the version matches, deploys them to GitHub Pages, and records the
+build in `last-build.txt`.
+
+Why the site is served from here: [My site was being served to India from Marseille](https://rakshak.dev/writing/served-from-marseille/).
+
+## Development
+
+Change the site in the private repository, not here. Only the workflow and this README are edited by hand.
+
+## Releases and deployment
+
+Every successful run is a deployment to the `github-pages` environment; `last-build.txt` names the build that is live.
+
+## Contributing
+
+This is a deployment target, so it doesn't take pull requests.
+
+## License
+
+The site's content belongs to Rakshak D S and is not licensed for reuse.
